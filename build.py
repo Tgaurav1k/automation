@@ -7,7 +7,7 @@ BRAND = "Akriti"
 EMAIL = "hello@example.com"   # TODO: your professional email
 WHATSAPP = ""                 # digits with country code, e.g. "919800000000". Hidden while empty
 CALENDAR = ""                 # booking calendar link. Hidden while empty
-DOMAIN = "example.com"        # TODO: your domain, shown in the booking link example
+DOMAIN = "automationbuddy.net"  # shown in the booking link example
 
 HERE = pathlib.Path(__file__).parent
 CTA = "Book a free consultation"
