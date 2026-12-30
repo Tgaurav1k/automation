@@ -142,11 +142,11 @@ FEATURES = [("Online booking", "smart-booking"), ("Customers and leads", "smart-
 # hero: time, what happened, color of its card, the card
 DAY = [
     ("08:58", "Maya and Omar punch in", "", "<b>Attendance</b><big>2 of 4 in</big><p><span>Maya Shah</span>08:58</p><p><span>Omar Khan</span>08:58</p>"),
-    ("09:20", "An enquiry comes in from the website", "manila", "<b>New lead</b><big>Harbour Dental</big><p><span>Owner</span>Arun</p><p><span>Next step</span>Call back today</p>"),
-    ("10:05", "Priya books a haircut for 4 pm", "leaf", "<b>Booking</b><big>4:00 pm, haircut</big><p><span>Customer</span>Priya N.</p><p><span>Reminder</span>3:00 pm</p>"),
+    ("09:20", "A website enquiry comes in", "manila", "<b>New lead</b><big>Harbour Dental</big><p><span>Owner</span>Arun</p><p><span>Next step</span>Call back today</p>"),
+    ("10:05", "Priya books a 4 pm haircut", "leaf", "<b>Booking</b><big>4:00 pm, haircut</big><p><span>Customer</span>Priya N.</p><p><span>Reminder</span>3:00 pm</p>"),
     ("11:40", "Leah finishes her hiring test", "sand", "<b>Test result</b><big>92 out of 100</big><p><span>Candidate</span>Leah Brandt</p><p><span>Rank</span>1 of 3</p>"),
     ("13:30", "Omar asks for Friday off", "sun", "<b>Leave request</b><big>Friday 16 October</big><p><span>From</span>Omar Khan</p><span class=\"ok\">Approve</span>"),
-    ("14:15", "Arun shares the new price list", "", "<b>Sales group</b><big>Price list, October</big><p><span>Shared by</span>Arun</p><p><span>Seen by</span>5 of 6</p>"),
+    ("14:15", "Arun shares the new prices", "", "<b>Sales group</b><big>Price list, October</big><p><span>Shared by</span>Arun</p><p><span>Seen by</span>5 of 6</p>"),
 ]
 
 # loose messages that fly into one card, and what becomes of each
@@ -326,7 +326,7 @@ page("about.html", "About us", "A technology company making software for growing
          ("We say what is finished", "Every product page says whether it is ready for a demo, in development or coming soon."),
          ("We prefer demos to slides", "If it works, we would rather show you.")])}<p class="after">{link("See our projects", "portfolio.html")}</p></div></div></section>''')
 
-options = '<option data-id="custom">Custom software development</option>' + "".join(f'<option data-id="{p[0]}">{p[1]}</option>' for p in PRODUCTS) + "<option>Not sure yet</option>"
+options = '<option data-id="custom">Custom software</option>' + "".join(f'<option data-id="{p[0]}">{p[1]}</option>' for p in PRODUCTS) + "<option>Not sure yet</option>"
 budgets = "".join(f"<option>{b}</option>" for b in ("Not sure yet", "Under $500", "$500 to $2,000", "$2,000 to $5,000", "Over $5,000"))
 page("contact.html", "Contact", "Request a free consultation.", f'''
 <section class="head split top"><div class="wrap"><div><h1>Tell us about your business</h1>

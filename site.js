@@ -1,5 +1,5 @@
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = matchMedia('(max-width:900px)');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = matchMedia('(max-width:900px),(max-height:560px)');
 const part = (p, a = 0, b = 1) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 const mix = (a, b, t) => a + (b - a) * t, glide = t => t * t * (3 - 2 * t);
 
@@ -38,11 +38,25 @@ if (live) {
 // loose messages fly into one card while the green turns to cream
 const gather = $('.gather');
 if (gather && !calm) {
-  gather.classList.add('on');
   const stage = $('.stage', gather), card = $('.inbox', gather), notes = $$('.inbox li', gather);
   const wide = [[.09, .2], [.62, .17], [.03, .42], [.75, .4], [.15, .74], [.6, .78]];
   const slim = [[.05, .15], [.26, .25], [.06, .35], [.24, .66], [.05, .76], [.3, .86]];
+  // pin the scene only where the finished card fits on the screen; otherwise it stays a plain section
+  let width;
+  const fit = () => {
+    if (width === innerWidth) return;   // phones fire resize when the address bar hides
+    width = innerWidth;
+    gather.classList.add('on');
+    const need = phone.matches ? card.offsetHeight + $('.tell', gather).offsetHeight + 116 : card.offsetHeight + 112;
+    if (need <= innerHeight) return;
+    gather.classList.remove('on');
+    stage.removeAttribute('style');
+    notes.forEach(li => { li.style.transform = ''; li.classList.remove('loose'); });
+  };
+  fit();
+  addEventListener('resize', fit);
   scene(through(gather), p => {
+    if (!gather.classList.contains('on')) return;
     const spots = phone.matches ? slim : wide, W = stage.offsetWidth, H = stage.offsetHeight, set = (k, v) => stage.style.setProperty(k, v);
     set('--turn', part(p, .4, .6)); set('--shell', part(p, .28, .48)); set('--ask', 1 - part(p, .1, .28)); set('--tell', part(p, .62, .76));
     set('--round', 1 - part(p, 0, .1));

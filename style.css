@@ -40,9 +40,9 @@ section{padding:112px 24px}
 .bar .wrap{display:flex;align-items:center;gap:28px;height:64px;padding:0 12px 0 20px;background:var(--cream);border:1px solid var(--line);border-radius:14px}
 main{overflow-x:clip}
 main>:first-child{padding-top:152px}
-.logo{font:500 28px/1 var(--serif);letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo{padding:8px 0;font:500 28px/1 var(--serif);letter-spacing:-.02em;text-decoration:none;margin-right:auto}
 .bar nav{display:flex;gap:28px}
-.bar nav a{color:var(--soft);text-decoration:none;font-size:15px}
+.bar nav a{padding:8px 0;color:var(--soft);text-decoration:none;font-size:15px}
 .bar nav a:hover,.bar nav a[aria-current]{color:var(--ink)}
 .bar nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:8px}
 .bar .btn{padding:7px 16px;font-size:15px}
@@ -51,7 +51,7 @@ main>:first-child{padding-top:152px}
 
 /* hero: a line is written, its card drops on the pile */
 .hero{padding:120px 24px 152px;text-align:center}
-.hero h1{max-width:820px;margin:0 auto;font-size:clamp(42px,5.8vw,76px);line-height:1;padding-bottom:.14em;animation:write 1.2s var(--ease) both}
+.hero h1{max-width:10.8em;margin:0 auto;font-size:clamp(42px,5.8vw,76px);line-height:1;padding-bottom:.14em;animation:write 1.2s var(--ease) both}
 .hero .lead{margin:12px auto 0;max-width:37rem;animation:enter .7s .35s var(--ease) both}
 .hero .actions{justify-content:center;margin-top:28px;animation:enter .7s .5s var(--ease) both}
 .live{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:40px;height:320px;text-align:left;animation:enter .8s .65s var(--ease) both}
@@ -284,7 +284,8 @@ body>footer{background:var(--ink);color:var(--cream);padding:64px 24px 32px;font
 .foot nav a:hover{color:var(--cream);text-decoration:underline}
 .copy-line{margin-top:48px;color:#a9a998;font-size:14px}
 
-@media (max-width:900px){
+/* phones, tablets and phones held sideways. site.js uses the same query */
+@media (max-width:900px),(max-height:560px){
   section{padding:72px 20px}
   .tight{padding-top:0}
   .bar{padding:0 12px}
@@ -303,7 +304,7 @@ body>footer{background:var(--ink);color:var(--cream);padding:64px 24px 32px;font
   .lines::before{left:48px}
   .lines li{grid-template-columns:48px 1fr;gap:16px;bottom:20px}
   .lines time{padding-right:8px;font-size:13px}
-  .lines span{font-size:21px}
+  .lines span{font-size:clamp(18px,5.4vw,21px)}
   .pile{height:260px}
   .stop{bottom:72px;right:12px}
   .head.split .wrap,.aside,.process,.plans,.sheet,.rows>*,.reviews{grid-template-columns:1fr}
@@ -318,9 +319,10 @@ body>footer{background:var(--ink);color:var(--cream);padding:64px 24px 32px;font
   .inbox li{padding:6px 0;gap:8px}
   .inbox q{font-size:14px;line-height:19px}
   .inbox em{font-size:13px;line-height:17px;flex-shrink:1;max-width:110px}
+  .tell{width:100%;max-width:620px}
   .tell .lead{font-size:16px;line-height:24px;margin-top:12px}
   .gather.on+.feat{margin-top:0;visibility:visible}
-  .feat{height:auto;padding:40px 20px 0;scroll-margin-top:0}
+  .feat{height:auto;padding:40px 20px 72px;scroll-margin-top:0}
   .feat-in{position:static;height:auto;display:block;padding:0;opacity:1;overflow:visible}
   .feat-nav,.ribbon{display:none}
   .steps{height:auto;display:grid;gap:64px}
@@ -341,6 +343,17 @@ body>footer{background:var(--ink);color:var(--cream);padding:64px 24px 32px;font
   .foot{grid-template-columns:1fr 1fr}
   .foot>:first-child{grid-column:1/-1}
 }
+/* room for two columns: tablets and phones held sideways */
+@media (min-width:640px) and (max-width:900px),(min-width:640px) and (max-height:560px){
+  .live{grid-template-columns:1.2fr 1fr;gap:32px;height:300px;margin-top:32px}
+  .lines{height:264px}
+  .step{grid-template-columns:1.1fr 1fr;gap:40px}
+  .rows>*{grid-template-columns:1fr 1.4fr;gap:8px 32px}
+  .reviews{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .reviews blockquote{font-size:24px;line-height:30px}
+  .inbox em{max-width:none}
+}
 @media (max-width:520px){form{grid-template-columns:1fr;padding:20px}.win td,.win th{padding-left:6px;padding-right:6px}}
+@media (max-width:370px){.day{grid-template-columns:44px 1fr 1fr;gap:0 4px;padding-right:10px;font-size:13px;line-height:18px}.day>*{padding:6px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
   .ticker div{flex-wrap:wrap;width:auto}.ticker [aria-hidden]{display:none}}
